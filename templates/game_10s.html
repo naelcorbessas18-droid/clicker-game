@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mode 10 secondes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #020617;
+            color: white;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            font-size: 24px;
+            padding: 15px 30px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        input {
+            font-size: 18px;
+            padding: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>⏱ Mode 10 secondes</h1>
+<p>Temps restant : <span id="time">10</span>s</p>
+<p>Clics : <span id="score">0</span></p>
+
+<button id="clickBtn" onclick="clickBtn()">CLIQUE !</button>
+
+<div id="end" style="display:none;">
+    <p>Score final : <span id="finalScore"></span></p>
+    <form method="POST" action="/submit/10s">
+        <input type="text" name="pseudo" placeholder="Ton pseudo" required><br>
+        <input type="hidden" name="score" id="scoreInput">
+        <button type="submit">Valider le score</button>
+    </form>
+</div>
+
+<script>
+    let score = 0;
+    let time = 10;
+    let started = false;
+
+    function clickBtn() {
+        if (!started) {
+            started = true;
+            countdown();
+        }
+        if (time > 0) {
+            score++;
+            document.getElementById("score").innerText = score;
+        }
+    }
+
+    function countdown() {
+        let timer = setInterval(() => {
+            time--;
+            document.getElementById("time").innerText = time;
+            if (time <= 0) {
+                clearInterval(timer);
+                document.getElementById("clickBtn").disabled = true;
+                document.getElementById("finalScore").innerText = score;
+                document.getElementById("scoreInput").value = score;
+                document.getElementById("end").style.display = "block";
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>

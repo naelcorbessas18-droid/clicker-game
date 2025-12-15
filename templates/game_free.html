@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mode Libre</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #020617;
+            color: white;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            font-size: 24px;
+            padding: 15px 30px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        input {
+            font-size: 18px;
+            padding: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>♾ Mode Libre</h1>
+<p>Clics : <span id="score">0</span></p>
+
+<button id="clickBtn" onclick="clickBtn()">CLIQUE !</button>
+<button onclick="stopGame()">STOP</button>
+
+<div id="end" style="display:none;">
+    <p>Score final : <span id="finalScore"></span></p>
+    <form method="POST" action="/submit/free">
+        <input type="text" name="pseudo" placeholder="Ton pseudo" required><br>
+        <input type="hidden" name="score" id="scoreInput">
+        <button type="submit">Valider le score</button>
+    </form>
+</div>
+
+<script>
+    let score = 0;
+    let finished = false;
+
+    function clickBtn() {
+        if (!finished) {
+            score++;
+            document.getElementById("score").innerText = score;
+        }
+    }
+
+    function stopGame() {
+        finished = true;
+        document.getElementById("clickBtn").disabled = true;
+        document.getElementById("finalScore").innerText = score;
+        document.getElementById("scoreInput").value = score;
+        document.getElementById("end").style.display = "block";
+    }
+</script>
+
+</body>
+</html>

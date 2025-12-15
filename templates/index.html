@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Click Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        button {
+            font-size: 20px;
+            padding: 15px 30px;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+        }
+        .box {
+            background: #1f2933;
+            padding: 20px;
+            width: 40%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🔥 CLICK GAME 🔥</h1>
+
+<div>
+    <button onclick="location.href='/game/10s'">⏱ Mode 10 secondes</button>
+    <button onclick="location.href='/game/free'">♾ Mode libre</button>
+</div>
+
+<div class="container">
+
+    <!-- CLASSEMENT 10s -->
+    <div class="box">
+        <h2>🏆 Classement 10 secondes</h2>
+        <ol>
+        {% for s in scores_10s %}
+            <li>{{ s.pseudo }} — {{ s.score }}</li>
+        {% endfor %}
+        </ol>
+    </div>
+
+    <!-- CLASSEMENT libre -->
+    <div class="box">
+        <h2>🏆 Classement Mode libre</h2>
+        <ol>
+        {% for s in scores_free %}
+            <li>{{ s.pseudo }} — {{ s.score }}</li>
+        {% endfor %}
+        </ol>
+    </div>
+
+</div>
+
+</body>
+</html>
